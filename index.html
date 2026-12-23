@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muse Quick Start</title>
+<meta name="robots" content="noindex">
+<!--
+  MUSE QSG 落地页（Beta 用户扫码直达）
+
+  ▸ 预埋结构说明（以后往这里加内容，无需改 CSS 基础）：
+    1. 文字段落：复制下方 <!-- TEXT SLOT --> 处的示例段落，或直接往 <main> 里加
+       <section class="section"><h2>…</h2><p>…</p></section>
+    2. 图片：<figure class="figure"><img src="images/xxx.png" alt="…"><figcaption>…</figcaption></figure>
+       —— 图片文件放本仓库 images/ 文件夹，引用相对路径即可
+    3. 视频：<figure class="figure"><video controls playsinline poster="images/poster.jpg">
+       <source src="videos/xxx.mp4" type="video/mp4"></video></figure>
+       —— 视频文件放本仓库 videos/ 文件夹（建议 <20MB 单个文件，GitHub 单文件上限 100MB）
+    4. 大图 / 步骤卡：用 .card 类包起来做卡片式排版
+    5. 想要品牌色：改下面 :root 里的 --accent 一个变量即可全局生效
+  ▸ 全页零外部依赖（无字体/CDN），保证中国、美国网络都秒开。
+-->
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #9a9a9a;
+    --accent: #2b6cb0;   /* 品牌色：以后改这一个值 */
+    --card-bg: #f7f7f7;
+    --line: #e5e5e5;
+    --radius: 14px;
+    --gutter: 20px;
+    --maxw: 680px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111214;
+      --ink: #f2f2f2;
+      --muted: #6f6f6f;
+      --card-bg: #1c1d20;
+      --line: #2a2b2e;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans", sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .page {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 48px var(--gutter) 64px;
+    flex: 1;
+  }
+  /* ===== 预埋的内容组件样式 ===== */
+  .section { margin: 28px 0 0; }
+  .section h2 { font-size: 1.35rem; margin-bottom: 10px; letter-spacing: .01em; }
+  .section h3 { font-size: 1.05rem; margin: 18px 0 6px; }
+  .section p { font-size: 1rem; margin: 8px 0; color: var(--ink); }
+  .section .muted { color: var(--muted); font-size: .92rem; }
+  .figure { margin: 20px 0; }
+  .figure img, .figure video {
+    display: block; width: 100%; height: auto;
+    border-radius: var(--radius);
+    background: var(--card-bg);
+  }
+  .figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; text-align: center; }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .step { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0; }
+  .step-num {
+    flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-size: .85rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  /* ===== 占位提示（空白页唯一可见内容，正式做内容时删掉这一段） ===== */
+  .placeholder {
+    color: var(--muted);
+    font-size: .95rem;
+    text-align: center;
+    margin-top: 30vh;
+    user-select: none;
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- ⬇️ 占位提示：这是为了让你扫码测试时能看到“页面已通”，
+       正式填充内容时把下面这行 <p> 删掉即可 -->
+  <p class="placeholder">Muse Quick Start · Coming soon</p>
+
+  <!-- ⬇️⬇️⬇️ 内容插入区（从现在起往这里加） ⬇️⬇️⬇️
+
+  ▸ TEXT SLOT —— 文字段落示例：
+  <section class="section">
+    <h2>Get started</h2>
+    <p>Your text here.</p>
+  </section>
+
+  ▸ IMAGE SLOT —— 图片示例（文件放仓库 images/ 下）：
+  <figure class="figure">
+    <img src="images/demo.png" alt="Muse demo">
+    <figcaption>Caption goes here.</figcaption>
+  </figure>
+
+  ▸ VIDEO SLOT —— 视频示例（文件放仓库 videos/ 下）：
+  <figure class="figure">
+    <video controls playsinline poster="images/poster.jpg">
+      <source src="videos/demo.mp4" type="video/mp4">
+    </video>
+    <figcaption>Caption goes here.</figcaption>
+  </figure>
+
+  ▸ STEP SLOT —— 步骤示例：
+  <section class="section">
+    <h2>How to use</h2>
+    <div class="step"><span class="step-num">1</span><p>Plug the Dongle into your computer.</p></div>
+    <div class="step"><span class="step-num">2</span><p>Press the voice key and start talking.</p></div>
+  </section>
+
+  ⬆️⬆️⬆️ 内容插入区结束 ⬆️⬆️⬆️ -->
+
+</main>
+</body>
+</html>
